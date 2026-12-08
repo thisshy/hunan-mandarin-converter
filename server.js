@@ -194,6 +194,7 @@ function applyPendingAction(action) {
 function parseRequestBody(req) {
   return new Promise((resolve, reject) => {
     let raw = "";
+    req.setEncoding("utf8");
 
     req.on("data", (chunk) => {
       raw += chunk;
