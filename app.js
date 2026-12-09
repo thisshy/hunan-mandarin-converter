@@ -13,7 +13,18 @@ const inputLabel = document.getElementById("inputLabel");
 const outputLabel = document.getElementById("outputLabel");
 const swapBtn = document.getElementById("swapBtn");
 const convertBtn = document.getElementById("convertBtn");
+const voiceInputBtn = document.getElementById("voiceInputBtn");
+const voiceInputStatus = document.getElementById("voiceInputStatus");
 const sampleBtns = document.querySelectorAll(".chip");
+const VOICE_CONFIRM_MESSAGE = "语音已转成文字，校对后点「立即转换」。";
+const VOICE_UNAVAILABLE_MESSAGE = "当前浏览器无法使用网页语音输入，可以用设备的语音键盘或打字。";
+const VOICE_NO_SPEECH_MESSAGE = "没有听清，请再说一次。";
+const VOICE_ERROR_MESSAGES = {
+  "no-speech": VOICE_NO_SPEECH_MESSAGE,
+  "not-allowed": "请允许麦克风权限后重试，也可以直接打字。",
+  "audio-capture": "无法使用麦克风，请检查设备后重试。",
+  "network": "语音识别连接失败，请重试或直接打字。"
+};
 
 const addForm = document.getElementById("addForm");
 const mandarinInput = document.getElementById("mandarinInput");
@@ -269,6 +280,8 @@ const EXPERIENCE_COPY = {
 
 let lexicon = {};
 let mode = "m2h";
+let voiceSession = null;
+let awaitingVoiceConfirmation = false;
 let pendingQueue = [];
 let evaluations = [];
 let selectedDialect = loadPreference(DIALECT_STORAGE_KEY, "changsha");
@@ -821,13 +834,103 @@ function renderExplain(meta) {
   `;
 }
 
+function finishVoiceSession(session) {
+  if (voiceSession !== session) return false;
+  voiceSession = null;
+  voiceInputBtn.disabled = false;
+  voiceInputBtn.textContent = "语音输入";
+  return true;
+}
+
+function cancelVoiceSession() {
+  if (!voiceSession) return;
+  const session = voiceSession;
+  finishVoiceSession(session);
+  session.recognition.abort();
+  voiceInputStatus.textContent = awaitingVoiceConfirmation ? VOICE_CONFIRM_MESSAGE : "";
+}
+
+function resetVoiceInput() {
+  awaitingVoiceConfirmation = false;
+  cancelVoiceSession();
+  if (voiceInputStatus) voiceInputStatus.textContent = "";
+}
+
+function toggleVoiceInput() {
+  if (mode !== "m2h") return;
+  if (voiceSession) {
+    if (voiceSession.listening) {
+      voiceInputBtn.disabled = true;
+      voiceInputStatus.textContent = "正在识别…";
+      voiceSession.recognition.stop();
+    } else {
+      cancelVoiceSession();
+    }
+    return;
+  }
+
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    voiceInputStatus.textContent = VOICE_UNAVAILABLE_MESSAGE;
+    inputText.focus();
+    return;
+  }
+
+  let session;
+  try {
+    const recognition = new Recognition();
+    session = { recognition, listening: false, transcript: "" };
+    voiceSession = session;
+    recognition.lang = "zh-CN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      if (voiceSession !== session) return;
+      session.listening = true;
+      voiceInputBtn.textContent = "停止";
+      voiceInputStatus.textContent = "正在听，请说普通话。";
+    };
+    recognition.onresult = (event) => {
+      session.transcript = Array.from(event.results)
+        .filter((result) => result.isFinal)
+        .map((result) => result[0].transcript)
+        .join("")
+        .trim();
+    };
+    recognition.onerror = (event) => {
+      if (!finishVoiceSession(session)) return;
+      voiceInputStatus.textContent = VOICE_ERROR_MESSAGES[event.error] || VOICE_UNAVAILABLE_MESSAGE;
+    };
+    recognition.onend = () => {
+      if (!finishVoiceSession(session)) return;
+      if (!session.transcript) {
+        voiceInputStatus.textContent = VOICE_NO_SPEECH_MESSAGE;
+        return;
+      }
+      inputText.setRangeText(session.transcript, inputText.selectionStart, inputText.selectionEnd, "end");
+      awaitingVoiceConfirmation = true;
+      voiceInputStatus.textContent = VOICE_CONFIRM_MESSAGE;
+      convert();
+      inputText.focus();
+    };
+
+    voiceInputBtn.textContent = "取消";
+    voiceInputStatus.textContent = "正在请求麦克风权限…";
+    recognition.start();
+  } catch {
+    if (session) finishVoiceSession(session);
+    voiceInputStatus.textContent = VOICE_UNAVAILABLE_MESSAGE;
+  }
+}
+
 function convert() {
-  const source = inputText.value.trim();
+  const source = awaitingVoiceConfirmation ? "" : inputText.value.trim();
   if (!source) {
     outputText.value = "";
     renderCandidateList([]);
     if (explainBox) {
-      explainBox.textContent = "输入后显示转换依据。";
+      explainBox.textContent = awaitingVoiceConfirmation ? "确认语音输入后显示转换依据。" : "输入后显示转换依据。";
     }
     return;
   }
@@ -841,6 +944,7 @@ function convert() {
 function syncLabels() {
   const dialectName = getDialectProfile().name;
   const scene = getSceneProfile();
+  if (voiceInputBtn && voiceInputStatus) voiceInputBtn.hidden = mode !== "m2h";
 
   if (mode === "m2h") {
     modeLabel.textContent = `普通话 → ${dialectName}`;
@@ -1221,6 +1325,7 @@ function onAsyncError(error) {
 }
 
 swapBtn.addEventListener("click", () => {
+  resetVoiceInput();
   mode = mode === "m2h" ? "h2m" : "m2h";
   inputText.value = "";
   outputText.value = "";
@@ -1229,11 +1334,25 @@ swapBtn.addEventListener("click", () => {
   convert();
 });
 
-convertBtn.addEventListener("click", convert);
-inputText.addEventListener("input", convert);
+if (voiceInputBtn && voiceInputStatus) {
+  voiceInputBtn.addEventListener("click", toggleVoiceInput);
+  window.addEventListener("pagehide", cancelVoiceSession);
+}
+
+convertBtn.addEventListener("click", () => {
+  resetVoiceInput();
+  convert();
+});
+inputText.addEventListener("input", () => {
+  cancelVoiceSession();
+  awaitingVoiceConfirmation = awaitingVoiceConfirmation && Boolean(inputText.value.trim());
+  if (voiceInputStatus) voiceInputStatus.textContent = awaitingVoiceConfirmation ? VOICE_CONFIRM_MESSAGE : "";
+  convert();
+});
 
 sampleBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
+    resetVoiceInput();
     inputText.value = btn.dataset.text || "";
     convert();
   });
@@ -1383,6 +1502,7 @@ bootstrap().catch((error) => {
 });
 
 document.getElementById("clearInputBtn").addEventListener("click", () => {
+  resetVoiceInput();
   inputText.value = "";
   convert();
   inputText.focus();

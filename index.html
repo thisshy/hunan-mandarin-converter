@@ -97,8 +97,15 @@
 
       <div class="panel-grid">
         <div class="panel input-panel">
-          <div class="panel-heading"><label id="inputLabel" for="inputText">输入（普通话）</label><button id="clearInputBtn" class="text-button" type="button">清空</button></div>
+          <div class="panel-heading">
+            <label id="inputLabel" for="inputText">输入（普通话）</label>
+            <div class="panel-actions">
+              <button id="voiceInputBtn" class="text-button" type="button" aria-controls="inputText" aria-describedby="voiceInputStatus" hidden>语音输入</button>
+              <button id="clearInputBtn" class="text-button" type="button">清空</button>
+            </div>
+          </div>
           <textarea id="inputText" placeholder="例如：你今天去哪里？吃饭了吗？"></textarea>
+          <p id="voiceInputStatus" class="voice-input-status" role="status"></p>
         </div>
         <div class="panel output-panel">
           <div class="panel-heading"><label id="outputLabel" for="outputText">输出（湖南方言）</label><button id="copyResultBtn" class="text-button" type="button">复制结果</button></div>
@@ -246,6 +253,6 @@
   <footer class="site-footer"><div><strong>湘言通</strong><span>记录乡音，也让交流更容易。</span></div><a id="adminToggleLink" href="?admin=1">进入后台审核</a></footer>
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=voice-input"></script>
 </body>
 </html>
