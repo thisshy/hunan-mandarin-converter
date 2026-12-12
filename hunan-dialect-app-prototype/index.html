@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>湘言通 App</title>
-  <script src="../assets/theme.js"></script>
+  <script src="../assets/theme.js?v=1212"></script>
   <link rel="stylesheet" href="../assets/design-system.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=1212">
 </head>
 <body>
 
@@ -17,8 +17,8 @@
       <h1>湘言通</h1>
       <p class="lede">走到哪里，<br>都能聊一句家乡话。</p>
       <p class="brief-intro">湖南方言与普通话双向转换。日常聊天、校园交流、出门问路，从一句话开始。</p>
-      <img class="brief-landscape" src="../assets/xiang-river.png" alt="湘江沿岸青山与村落主题插画" width="1536" height="1024">
-      <p class="prototype-note">App 交互原型 · 词库为本地快照，审核与评测为演示数据。</p>
+      <img class="brief-landscape" src="../assets/xiang-river.webp" alt="湘江沿岸青山与村落主题插画" width="1536" height="1024">
+      <p class="prototype-note">App 交互原型 · 与网页版共用词库，审核与评测为演示数据。</p>
 
       <div class="brief-stats" id="briefStats"></div>
 
@@ -41,10 +41,10 @@
     <section class="device-stage">
 
       <div class="device-shell">
-        <div class="device-status"><span id="timePill">09:41</span><span>App 体验版</span><button class="theme-toggle" type="button">深色外观</button></div>
+        <div class="device-status"><span id="timePill">09:41</span><a class="mobile-back" href="../index.html">返回网页</a><span>App 体验版</span><button class="theme-toggle" type="button">深色外观</button></div>
         <div class="screen-header">
           <div>
-            <h2>湘言通</h2><p class="screen-brand">让家乡话，更好懂。</p>
+            <h2>湘言通</h2>
           </div>
           <div class="status-cluster">
             <span class="status-pill" id="statusPill">词库在线</span>
@@ -54,12 +54,10 @@
 
         <div class="screen-body">
           <section class="screen is-active" data-screen="translate">
-            <div class="app-landscape"><img src="../assets/xiang-river.png" alt="" width="1536" height="1024"><p>一方水土，一方乡音。</p></div>
+            <div class="app-landscape"><img src="../assets/xiang-river.webp" alt="" width="1536" height="1024"></div>
             <div class="surface surface-hero">
               <div>
-                <p class="surface-kicker">文字互转</p>
                 <h3 id="modeHeadline">普通话 → 长沙话</h3>
-                <p id="modeDescription">场景化双向转换</p>
               </div>
               <button class="ghost-btn" id="swapBtn" type="button">切换方向</button>
             </div>
@@ -70,7 +68,7 @@
                 <select id="dialectSelect"></select>
               </label>
               <label class="control">
-                <span>场景包</span>
+                <span>使用场景</span>
                 <select id="sceneSelect"></select>
               </label>
             </div>
@@ -82,20 +80,21 @@
             </div>
 
             <div class="action-row">
-              <button class="primary-btn" id="convertBtn" type="button">立即转译</button>
-              <p class="mini-note" id="sceneTip">优先使用当前场景的表达习惯与局部词包。</p>
+              <button class="primary-btn" id="convertBtn" type="button">立即转换</button>
             </div>
 
             <div class="surface result-surface">
               <div class="result-head">
                 <div>
-                  <span class="block-label">推荐结果</span>
+                  <span class="block-label">转换结果</span>
                   <p class="mini-note" id="resultMeta">候选表达与推荐结果</p>
                 </div>
                 <div class="result-actions"><button class="ghost-btn small" id="applyCandidateBtn" type="button">应用首选</button><button class="ghost-btn small" id="copyResultBtn" type="button">复制</button></div>
               </div>
               <div class="result-output" id="resultOutput" role="status" aria-live="polite">点击“立即转译”后在这里显示结果。</div>
-              <details class="candidate-details"><summary>查看候选表达</summary><div class="candidate-list" id="candidateList"></div></details><p class="mini-note">基于词库与规则生成，结果供参考。</p>
+              <div class="candidate-list" id="candidateList" hidden></div>
+              <p class="mini-note" id="sceneTip"></p>
+              <p class="mini-note" id="proof"></p>
             </div>
           </section>
 
@@ -103,7 +102,7 @@
             <div class="surface section-head">
               <div>
                 <p class="surface-kicker">场景与区域</p>
-                <h3>常用场景包</h3>
+                <h3>常用场景</h3>
               </div>
             </div>
             <div class="feature-scene" id="featureScene"></div>
@@ -114,32 +113,25 @@
           <section class="screen" data-screen="lexicon">
             <div class="surface section-head">
               <div>
-                <p class="surface-kicker">词库维护</p>
-                <h3>审核与词库管理</h3>
+                <p class="surface-kicker">词条检索</p>
+                <h3>方言词典</h3>
               </div>
             </div>
 
             <div class="search-row">
-              <input aria-label="搜索本地词库" id="lexiconSearch" type="text" placeholder="搜索普通话或方言词条">
+              <input aria-label="搜索词库" id="lexiconSearch" type="text" placeholder="搜索普通话或方言词条">
               <span class="inline-stat" id="lexiconCount">词条 0</span>
             </div>
 
-            <p class="demo-note">本地词库快照 · 下方审核队列为演示数据</p>
-            <div class="surface queue-surface">
-              <div class="section-inline-head">
-                <span class="block-label">待审核</span>
-                <span class="inline-stat" id="pendingCount">0 条</span>
-              </div>
-              <div class="queue-list" id="queueList"></div>
-            </div>
-
             <div class="surface lexicon-surface">
-              <div class="section-inline-head">
-                <span class="block-label">词库快照</span>
-                <span class="inline-stat">高频词优先</span>
-              </div>
               <div class="lexicon-list" id="lexiconList"></div>
+              <button class="ghost-btn" id="moreWords" type="button" hidden>查看更多</button>
             </div>
+            <details class="surface queue-surface">
+              <summary>审核流程演示　<span id="pendingCount"></span></summary>
+              <p class="demo-note">以下为演示数据</p>
+              <div class="queue-list" id="queueList"></div>
+            </details>
           </section>
 
           <section class="screen" data-screen="insights">
@@ -176,8 +168,12 @@
     </section>
   </main>
 
-  <script src="./data/app-data.js"></script>
-  <script src="./data/default-lexicon.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data/app-data.js?v=1212"></script>
+  <script src="../config.js"></script>
+  <script src="./data/default-lexicon.js?v=1212"></script>
+  <script src="../assets/sources.js?v=1212"></script>
+  <script src="../assets/converter.js?v=1212"></script>
+  <script src="./app.js?v=1212"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
 </body>
 </html>

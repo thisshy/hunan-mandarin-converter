@@ -8,12 +8,13 @@ const HOST = process.env.HOST || "0.0.0.0";
 const ROOT = path.resolve(__dirname, "..");
 const FILES = new Set([
   "index.html", "style.css", "app.js", "config.js",
-  "assets/design-system.css", "assets/theme.js", "assets/xiang-river.png", "assets/icons.svg",
+  "assets/design-system.css", "assets/theme.js", "assets/xiang-river.png", "assets/xiang-river.webp", "assets/icons.svg",
+  "assets/converter.js", "assets/sources.js", "assets/dragonfly.webp", "assets/steps.webp", "assets/boat.webp",
   "hunan-dialect-app-prototype/index.html", "hunan-dialect-app-prototype/style.css",
   "hunan-dialect-app-prototype/app.js", "hunan-dialect-app-prototype/data/app-data.js",
   "hunan-dialect-app-prototype/data/default-lexicon.js"
 ]);
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
 
 http.createServer((req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;

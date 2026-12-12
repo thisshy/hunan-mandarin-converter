@@ -13,107 +13,9 @@ const FALLBACK_DATA = {
     { id: "lexicon", label: "词库", hint: "维护更新", summary: "集中展示待审核词条与高频词库，支持持续迭代。" },
     { id: "insights", label: "评测", hint: "效果反馈", summary: "展示转换质量、用户反馈与阶段性趋势。" }
   ],
-  scenePacks: [
-    {
-      id: "daily",
-      name: "日常交流",
-      accent: "高频口语",
-      description: "优先命中问候、吃饭、出门和熟人聊天的表达。",
-      tip: "适合聊天和家庭沟通。",
-      boostLexicon: { "吃饭": "恰饭", "快点": "搞快点", "哪里": "哪凯", "不要": "莫" },
-      rulesM2H: [
-        { pattern: "真的吗", replacement: "港真啵" },
-        { pattern: "没关系", replacement: "冒关系" }
-      ],
-      rulesH2M: [
-        { pattern: "港真啵", replacement: "真的吗" },
-        { pattern: "冒关系", replacement: "没关系" }
-      ],
-      sample: "你今天去哪里，吃饭了吗？"
-    },
-    {
-      id: "campus",
-      name: "校园沟通",
-      accent: "课堂与食堂",
-      description: "强化上课、下课、食堂、图书馆和作业相关短语。",
-      tip: "适合校园聊天、课间沟通和学生社群。",
-      boostLexicon: { "上课": "上堂", "下课": "下堂", "食堂": "堂子", "考试": "赶考" },
-      rulesM2H: [
-        { pattern: "老师您好", replacement: "老师好咯" },
-        { pattern: "去上课", replacement: "克上堂" }
-      ],
-      rulesH2M: [
-        { pattern: "老师好咯", replacement: "老师您好" },
-        { pattern: "克上堂", replacement: "去上课" }
-      ],
-      sample: "我们下课后去食堂，然后去图书馆。"
-    },
-    {
-      id: "travel",
-      name: "文旅问路",
-      accent: "目的地表达",
-      description: "突出问路、交通、景点和路线咨询等表达方式。",
-      tip: "适合游客咨询、本地导览和路线指引。",
-      boostLexicon: { "哪里": "哪凯", "景区": "景点", "公交车": "公交", "去": "克" },
-      rulesM2H: [
-        { pattern: "请问", replacement: "劳驾问哈" },
-        { pattern: "怎么走", replacement: "啷个走" }
-      ],
-      rulesH2M: [
-        { pattern: "劳驾问哈", replacement: "请问" },
-        { pattern: "啷个走", replacement: "怎么走" }
-      ],
-      sample: "请问橘子洲怎么走，地铁在哪里坐？"
-    },
-    {
-      id: "video",
-      name: "短视频文案",
-      accent: "情绪口语",
-      description: "适配标题、开场白和互动引导，让表达更口语化。",
-      tip: "适合短视频脚本和直播话术。",
-      boostLexicon: { "点赞": "点个赞", "评论": "留言", "直播": "开播", "马上": "立马" },
-      rulesM2H: [
-        { pattern: "大家好", replacement: "各位老铁好咯" },
-        { pattern: "点赞", replacement: "点个赞咯" }
-      ],
-      rulesH2M: [
-        { pattern: "各位老铁好咯", replacement: "大家好" },
-        { pattern: "点个赞咯", replacement: "点赞" }
-      ],
-      sample: "大家好，马上开播，记得点赞评论。"
-    }
-  ],
-  dialectRegions: [
-    {
-      id: "changsha",
-      name: "长沙口语",
-      short: "默认区域",
-      description: "适合作为词库主轴，保留较完整的口语表达与语气词。",
-      lexicon: { "朋友": "老倌", "今天": "今朝", "谢谢": "多谢咯" }
-    },
-    {
-      id: "xiangtan",
-      name: "湘潭口语",
-      short: "语气更拢",
-      description: "保留更紧凑的日常说法，适合校园和熟人交流。",
-      lexicon: { "什么": "么里子", "朋友": "伙计", "快点": "快些搞" }
-    },
-    {
-      id: "zhuzhou",
-      name: "株洲口语",
-      short: "生活场景",
-      description: "偏生活语境和出行表达，适合通勤和问路。",
-      lexicon: { "吃饭": "呷饭", "哪里": "哪里子", "工作": "做事" }
-    }
-  ],
-  quickPhrases: [
-    "你今天去哪里，吃饭了吗？",
-    "我们下课后去食堂，然后去图书馆。",
-    "请问橘子洲怎么走，地铁在哪里坐？",
-    "大家好，马上开播，记得点赞评论。",
-    "别担心，这个事情我来处理。",
-    "谢谢你，明天见。"
-  ],
+  scenePacks: Object.entries(Xiang.scenes).map(([id, scene]) => ({ id, name: scene.name })),
+  dialectRegions: Object.entries(Xiang.regions).map(([id, region]) => ({ id, name: region.name })),
+
   reviewQueue: [
     { type: "upsert", mandarin: "图书馆", hunan: "图书馆子", reason: "校园场景新增", state: "待审核" },
     { type: "upsert", mandarin: "导航", hunan: "带路", reason: "文旅场景增强", state: "待审核" },
@@ -138,21 +40,7 @@ const FALLBACK_DATA = {
     { label: "第4周", value: 78 },
     { label: "第5周", value: 89 },
     { label: "第6周", value: 94 }
-  ],
-  seedLexicon: {
-    "你": "你咯",
-    "你们": "你哒",
-    "我们": "我哒",
-    "朋友": "老倌",
-    "谢谢": "多谢咯",
-    "哪里": "哪凯",
-    "今天": "今朝",
-    "明天": "明朝",
-    "去": "克",
-    "吃饭": "恰饭",
-    "快点": "搞快点",
-    "不要": "莫"
-  }
+  ]
 };
 
 const refs = {
@@ -172,7 +60,6 @@ const refs = {
   candidateList: document.getElementById("candidateList"),
   applyCandidateBtn: document.getElementById("applyCandidateBtn"),
   modeHeadline: document.getElementById("modeHeadline"),
-  modeDescription: document.getElementById("modeDescription"),
   resultMeta: document.getElementById("resultMeta"),
   featureScene: document.getElementById("featureScene"),
   sceneGrid: document.getElementById("sceneGrid"),
@@ -226,11 +113,6 @@ function normalizeData(raw) {
       accent: item.accent || item.tone || item.highlight || "场景包",
       description: item.description || item.tip || item.summary || "",
       tip: item.tip || item.highlight || item.description || "",
-      boostLexicon: item.boostLexicon || item.lexiconM2H || {},
-      lexiconM2H: item.lexiconM2H || item.boostLexicon || {},
-      lexiconH2M: item.lexiconH2M || item.reverseLexicon || {},
-      rulesM2H: item.rulesM2H || [],
-      rulesH2M: item.rulesH2M || [],
       sample: item.sample || item.highlight || "",
       useCases: item.useCases || []
     })
@@ -242,7 +124,6 @@ function normalizeData(raw) {
       name: item.name || item.area || `方言 ${index + 1}`,
       short: item.short || item.area || item.sampleStyle || "区域变体",
       description: item.description || item.intro || item.note || item.sampleStyle || "",
-      lexicon: item.lexicon || item.boostLexicon || {},
       strengths: item.strengths || []
     })
   );
@@ -287,12 +168,10 @@ function normalizeData(raw) {
     navTabs,
     scenePacks,
     dialectRegions,
-    quickPhrases: pickArray(source, ["quickPhrases", "phrases", "recommendedPhrases"], FALLBACK_DATA.quickPhrases),
     reviewQueue: pickArray(source, ["reviewQueue", "pendingQueue", "reviewItems"], FALLBACK_DATA.reviewQueue),
     evaluationRecords: pickArray(source, ["evaluationRecords", "records", "evaluationSamples"], FALLBACK_DATA.evaluationRecords),
     kpis: normalizedKpis,
-    trendSeries,
-    seedLexicon: pickObject(source, ["seedLexicon", "lexiconSeed"], FALLBACK_DATA.seedLexicon)
+    trendSeries
   };
 }
 
@@ -303,10 +182,10 @@ const state = {
   mode: "m2h",
   dialect: APP_DATA.dialectRegions[0].id,
   scene: APP_DATA.scenePacks[0].id,
-  source: "",
   query: "",
-  lexicon: {},
-  currentCandidates: []
+  shown: 15,
+  currentCandidates: [],
+  online: false
 };
 
 function nowTimeText() {
@@ -321,13 +200,7 @@ function setClock() {
   refs.timePill.textContent = nowTimeText();
 }
 
-function createReverseMap(input) {
-  const reversed = {};
-  Object.entries(input || {}).forEach(([key, value]) => {
-    reversed[value] = key;
-  });
-  return reversed;
-}
+let engine = Xiang.createConverter(Xiang.snapshot);
 
 function getDialect() {
   return APP_DATA.dialectRegions.find((item) => item.id === state.dialect) || APP_DATA.dialectRegions[0];
@@ -337,155 +210,39 @@ function getScene() {
   return APP_DATA.scenePacks.find((item) => item.id === state.scene) || APP_DATA.scenePacks[0];
 }
 
-function getSortedEntries(dictionary) {
-  return Object.entries(dictionary || {}).sort((a, b) => b[0].length - a[0].length);
-}
-
-function replaceByDictionary(text, dictionary) {
-  let output = String(text || "");
-  getSortedEntries(dictionary).forEach(([key, value]) => {
-    output = output.split(key).join(value);
-  });
-  return output;
-}
-
-function applyRules(text, rules) {
-  let output = String(text || "");
-  (rules || []).forEach((rule) => {
-    const pattern = rule && rule.pattern ? String(rule.pattern) : "";
-    if (!pattern) return;
-    output = output.split(pattern).join(String(rule.replacement || ""));
-  });
-  return output;
-}
-
-function buildForwardLexicon() {
-  return {
-    ...state.lexicon,
-    ...(getDialect().lexicon || getDialect().boostLexicon || {}),
-    ...(getScene().boostLexicon || getScene().lexiconM2H || {})
-  };
-}
-
-function buildReverseLexicon() {
-  const forwardBase = {
-    ...state.lexicon,
-    ...(getDialect().lexicon || getDialect().boostLexicon || {}),
-    ...(getScene().boostLexicon || getScene().lexiconM2H || {})
-  };
-  return {
-    ...createReverseMap(forwardBase),
-    ...(getScene().lexiconH2M || getScene().reverseLexicon || {})
-  };
-}
-
-function buildCandidates(source) {
-  const dialect = getDialect();
-  const scene = getScene();
-  const baseLexicon = state.mode === "m2h" ? state.lexicon : createReverseMap(state.lexicon);
-  const fullLexicon = state.mode === "m2h" ? buildForwardLexicon() : buildReverseLexicon();
-  const rules = state.mode === "m2h" ? scene.rulesM2H : scene.rulesH2M;
-
-  const recommended = replaceByDictionary(applyRules(source, rules), fullLexicon);
-  const literal = replaceByDictionary(source, baseLexicon);
-  const sceneFocused = replaceByDictionary(
-    applyRules(source, rules),
-    state.mode === "m2h"
-      ? (scene.boostLexicon || scene.lexiconM2H || {})
-      : (scene.lexiconH2M || createReverseMap(scene.boostLexicon || scene.lexiconM2H || {}))
-  );
-  const dialectFocused = replaceByDictionary(
-    source,
-    state.mode === "m2h"
-      ? (dialect.lexicon || dialect.boostLexicon || {})
-      : createReverseMap(dialect.lexicon || dialect.boostLexicon || {})
-  );
-
-  const candidates = [
-    {
-      tag: "首选",
-      title: "场景 + 区域融合",
-      text: recommended || source
-    },
-    {
-      tag: "直译",
-      title: "基础词库映射",
-      text: literal || source
-    },
-    {
-      tag: "氛围",
-      title: "语境强化表达",
-      text: (sceneFocused && sceneFocused !== source ? sceneFocused : dialectFocused) || source
-    }
-  ];
-
-  const unique = [];
-  const seen = new Set();
-  candidates.forEach((item) => {
-    const key = item.text.trim();
-    if (!key || seen.has(key)) return;
-    seen.add(key);
-    unique.push(item);
-  });
-
-  return unique;
-}
-
 function updateModeCopy() {
-  const dialect = getDialect();
-  const scene = getScene();
-  refs.modeHeadline.textContent =
-    state.mode === "m2h" ? `普通话 → ${dialect.name}` : `${dialect.name} → 普通话`;
-  refs.modeDescription.textContent = `${scene.name}场景`;
-  refs.sceneTip.textContent = `${scene.name}已启用`;
-  refs.resultMeta.textContent =
-    state.mode === "m2h"
-      ? `${dialect.name} · ${scene.name}`
-      : `普通话回译 · ${dialect.name}`;
-}
-
-function renderCandidates() {
-  if (!state.currentCandidates.length) {
-    refs.candidateList.innerHTML = `
-      <div class="candidate-card" style="animation-delay:0ms">
-        <span class="candidate-tag">提示</span>
-        <div class="candidate-copy">
-          <strong>还没有结果</strong>
-          输入一句话后点击“立即转译”。
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  refs.candidateList.innerHTML = state.currentCandidates
-    .map((item, index) => `
-      <div class="candidate-card" style="animation-delay:${index * 70}ms">
-        <span class="candidate-tag">${escapeHtml(item.tag)}</span>
-        <div class="candidate-copy">
-          <strong>${escapeHtml(item.title)}</strong>
-          ${escapeHtml(item.text)}
-        </div>
-        <button class="candidate-btn" type="button" data-index="${index}">使用</button>
-      </div>
-    `)
-    .join("");
+  const dialect = getDialect().name + "话";
+  const from = state.mode === "m2h" ? "普通话" : dialect;
+  const to = state.mode === "m2h" ? dialect : "普通话";
+  refs.modeHeadline.textContent = from + " → " + to;
+  refs.sourceInput.placeholder = "输入想转换的" + from + "…";
+  refs.resultMeta.textContent = to;
+  renderQuickPhrases();
 }
 
 function convertNow() {
   const source = refs.sourceInput.value.trim();
-  state.source = source;
+  const result = engine.convert(source, state.dialect, state.scene, state.mode);
+  state.currentCandidates = source ? result.candidates : [];
+  refs.resultOutput.textContent = result.primary || "转换结果会显示在这里";
+  refs.sceneTip.textContent = result.note;
+  refs.candidateList.hidden = result.candidates.length < 2;
+  refs.applyCandidateBtn.hidden = refs.candidateList.hidden;
+  refs.candidateList.innerHTML = result.candidates.map((item, index) =>
+    '<button class="candidate-btn" type="button" aria-pressed="' + (index === 0) + '" data-index="' + index + '">' +
+    escapeHtml(item.label.startsWith("近音") ? item.label + " · " + item.text : item.text) + '</button>'
+  ).join("");
+  const proof = document.getElementById("proof");
+  const sources = [...new Set(result.hits.map(hit => hit.entry?.title || hit.origin))];
+  proof.textContent = sources.length ? "依据　" + sources.join("、") : "";
+}
 
-  if (!source) {
-    refs.resultOutput.textContent = "点击“立即转译”后在这里显示结果。";
-    state.currentCandidates = [];
-    renderCandidates();
-    return;
-  }
-
-  state.currentCandidates = buildCandidates(source);
-  refs.resultOutput.textContent = state.currentCandidates[0] ? state.currentCandidates[0].text : source;
-  renderCandidates();
+function chooseCandidate(index) {
+  if (!state.currentCandidates[index]) return;
+  refs.resultOutput.textContent = state.currentCandidates[index].text;
+  refs.candidateList.querySelectorAll("button").forEach((item, i) => {
+    item.setAttribute("aria-pressed", String(i === index));
+  });
 }
 
 function renderBrief() {
@@ -495,8 +252,8 @@ function renderBrief() {
 
   refs.briefStats.innerHTML = `
     <div class="stat-chip">
-      <strong>${Object.keys(state.lexicon).length || 0}</strong>
-      <span>本地词条</span>
+      <strong>${engine.records.length}</strong>
+      <span>收录词条</span>
     </div>
     <div class="stat-chip">
       <strong>${APP_DATA.scenePacks.length}</strong>
@@ -556,7 +313,7 @@ function renderSelects() {
 }
 
 function renderQuickPhrases() {
-  refs.quickPhrases.innerHTML = APP_DATA.quickPhrases
+  refs.quickPhrases.innerHTML = engine.samples(state.dialect, state.scene, state.mode)
     .map(
       (item) => `
         <button class="phrase-btn" type="button" data-phrase="${escapeHtml(item)}">
@@ -565,18 +322,17 @@ function renderQuickPhrases() {
       `
     )
     .join("");
-  refs.sourceInput.value = state.source;
 }
 
 function renderSceneTab() {
   const activeScene = getScene();
   refs.featureScene.innerHTML = `
-    <span class="block-label">当前主推场景</span>
+    <span class="block-label">当前场景</span>
     <h4>${escapeHtml(activeScene.name)}</h4>
     <p>${escapeHtml(activeScene.description || activeScene.tip || "")}</p>
     <div class="accent-line">
       <span>${escapeHtml(activeScene.accent || "常用表达")}</span>
-      <span>${escapeHtml(activeScene.sample || "")}</span>
+      <span>${escapeHtml(engine.samples(state.dialect, state.scene, state.mode)[0])}</span>
     </div>
   `;
 
@@ -603,12 +359,13 @@ function renderSceneTab() {
 
 function renderLexiconTab() {
   const query = state.query.trim();
-  const entries = Object.entries(state.lexicon).filter(([mandarin, hunan]) => {
-    if (!query) return true;
-    return mandarin.includes(query) || hunan.includes(query);
-  });
+  const entries = engine.records.filter(item => !query || item.mandarin.includes(query) || item.hunan.includes(query));
+  if (query) {
+    const exact = item => Number(item.mandarin === query || item.hunan === query);
+    entries.sort((a, b) => exact(b) - exact(a));
+  }
+  refs.lexiconCount.textContent = entries.length + " 条";
 
-  refs.lexiconCount.textContent = `词条 ${Object.keys(state.lexicon).length}`;
   refs.pendingCount.textContent = `${APP_DATA.reviewQueue.length} 条`;
 
   refs.queueList.innerHTML = APP_DATA.reviewQueue
@@ -624,30 +381,18 @@ function renderLexiconTab() {
     `)
     .join("");
 
-  refs.lexiconList.innerHTML = entries
-    .slice(0, 10)
-    .map(([mandarin, hunan]) => `
-      <div class="lexicon-item">
-        <div class="pair">
-          <strong>${escapeHtml(mandarin)}</strong>
-          <span>${escapeHtml(hunan)}</span>
-        </div>
-        <div class="meta-row">
-          <span>${escapeHtml(getScene().name)}</span>
-          <span>高频词条</span>
-        </div>
-      </div>
-    `)
-    .join("");
-
-  if (!entries.length) {
-    refs.lexiconList.innerHTML = `
-      <div class="lexicon-item">
-        <strong>没有匹配词条</strong>
-        <p>换一个关键词试试。</p>
-      </div>
-    `;
-  }
+  refs.lexiconList.innerHTML = entries.slice(0, state.shown).map(item => {
+    const title = escapeHtml(item.title);
+    const source = item.url ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' : title;
+    return '<details class="lexicon-item"><summary><span class="pair"><strong>' + escapeHtml(item.hunan) +
+      '</strong><span>' + escapeHtml(item.mandarin) + '</span></span></summary>' +
+      '<p>' + item.region + ' · ' + item.kind + '</p>' +
+      (item.example ? '<p>' + escapeHtml(item.example) + '</p>' : '') +
+      (item.original && item.original !== item.hunan ? '<p>原文写法　' + escapeHtml(item.original) + '</p>' : '') +
+      '<p>来源　' + source + '</p><button class="ghost-btn small" data-use="' + escapeHtml(item.mandarin) +
+      '">试试互译</button></details>';
+  }).join("") || '<p class="mini-note">没有找到相关词条。</p>';
+  document.getElementById("moreWords").hidden = state.shown >= entries.length;
 }
 
 function renderInsightsTab() {
@@ -727,7 +472,7 @@ function renderActiveScreen() {
 }
 
 function updateStatus() {
-  refs.statusPill.textContent = `本地词库 ${Object.keys(state.lexicon).length} 条`;
+  refs.statusPill.textContent = (state.online ? "在线词库 " : "内置词库 ") + engine.records.length + " 条";
 }
 
 function bindEvents() {
@@ -797,7 +542,7 @@ function bindEvents() {
   });
 
   refs.sourceInput.addEventListener("input", () => {
-    state.source = refs.sourceInput.value;
+    convertNow();
   });
 
   refs.quickPhrases.addEventListener("click", (event) => {
@@ -811,40 +556,42 @@ function bindEvents() {
     const button = event.target.closest(".candidate-btn");
     if (!button) return;
     const index = Number(button.dataset.index);
-    const candidate = state.currentCandidates[index];
-    if (!candidate) return;
-    refs.resultOutput.textContent = candidate.text;
+    chooseCandidate(index);
   });
 
   refs.applyCandidateBtn.addEventListener("click", () => {
-    if (state.currentCandidates[0]) {
-      refs.resultOutput.textContent = state.currentCandidates[0].text;
-    }
+    chooseCandidate(0);
   });
 
+  document.getElementById("moreWords").addEventListener("click", () => {
+    state.shown += 15;
+    renderLexiconTab();
+  });
+  refs.lexiconList.addEventListener("click", event => {
+    const button = event.target.closest("[data-use]");
+    if (!button) return;
+    const entry = engine.records.find(item => item.mandarin === button.dataset.use);
+    if (!entry) return;
+    state.mode = "h2m";
+    if (entry.region === "长沙") state.dialect = "changsha";
+    refs.dialectSelect.value = state.dialect;
+    state.activeTab = "translate";
+    renderActiveScreen();
+    updateModeCopy();
+    renderSceneTab();
+    refs.sourceInput.value = entry.hunan;
+    convertNow();
+    chooseCandidate(state.currentCandidates.findIndex(c => c.text === entry.mandarin));
+    refs.sourceInput.scrollIntoView({ block: "center" });
+  });
   refs.lexiconSearch.addEventListener("input", () => {
+    state.shown = 15;
     state.query = refs.lexiconSearch.value;
     renderLexiconTab();
   });
 }
 
-async function loadLexicon() {
-  if (window.DEFAULT_LEXICON && typeof window.DEFAULT_LEXICON === "object") {
-    state.lexicon = window.DEFAULT_LEXICON;
-    return;
-  }
 
-  try {
-    const response = await fetch("./data/default-lexicon.json");
-    if (!response.ok) {
-      throw new Error(`lexicon ${response.status}`);
-    }
-    const payload = await response.json();
-    state.lexicon = payload && typeof payload === "object" ? payload : APP_DATA.seedLexicon;
-  } catch (error) {
-    state.lexicon = { ...APP_DATA.seedLexicon };
-  }
-}
 
 async function bootstrap() {
   if ("scrollRestoration" in history) {
@@ -855,11 +602,9 @@ async function bootstrap() {
   window.setInterval(setClock, 60000);
 
   renderSelects();
-  renderQuickPhrases();
   renderActiveScreen();
   bindEvents();
 
-  await loadLexicon();
 
   renderBrief();
   renderSceneTab();
@@ -868,7 +613,21 @@ async function bootstrap() {
   updateModeCopy();
   updateStatus();
   convertNow();
-  window.setTimeout(() => window.scrollTo(0, 0), 60);
+  try {
+    const words = await Xiang.loadPublished();
+    if (Object.keys(words).length !== engine.records.length ||
+        engine.records.some(record => words[record.mandarin] !== record.hunan)) {
+      engine = Xiang.createConverter(words);
+      renderBrief();
+      renderLexiconTab();
+      updateModeCopy();
+      convertNow();
+    }
+    state.online = true;
+    updateStatus();
+  } catch {
+    // A standalone preview continues to work with the bundled dictionary.
+  }
 }
 
 bootstrap();

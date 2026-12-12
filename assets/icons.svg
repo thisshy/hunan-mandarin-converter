@@ -25,4 +25,24 @@
   <path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
   <path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />
   <path d="M4 20h14" />
-</g></symbol></svg>
+</g></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M8 2.5h8q3 0 3 3v13q0 3-3 3H8q-3 0-3-3v-13q0-3 3-3ZM11 18.5h2"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.6A9.3 9.3 0 0 1 9.4 3.3 9.3 9.3 0 1 0 20.7 14.6Z"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M14 5l5 5m-15 10 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15ZM14 20h7"/></symbol>
+<symbol id="about" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM11 11h1v5m-1 0h2m-1-9v.4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M6.5 4h11Q21 4 21 7.5v7q0 3.5-3.5 3.5H10l-5.5 3v-3.6Q3 16.5 3 14.5v-7Q3 4 6.5 4ZM8 11h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+<symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M6 5h8q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 3-2Zm10 5 5-3v10l-5-3"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/></symbol>
+<symbol id="clear" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm6-3q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M12 3 5 7v10l7 4 7-4V7ZM5 7l7 4 7-4m-7 4v10"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M18 10.7a7.4 7.4 0 1 1-14.8 0 7.4 7.4 0 1 1 14.8 0ZM16 16l5 5"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</svg>

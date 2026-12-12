@@ -2,257 +2,186 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>湘言通 | 湖南方言开放数据库与普通话互转平台</title>
-  <meta name="description" content="湖南方言开放数据库与普通话互转平台，支持公开上传、专业审核、双向转换与后续 APP 延展。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c04f1d'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='white'%3E湘%3C/text%3E%3C/svg%3E">
-  <script src="./assets/theme.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="用湘言通查询长沙、湘潭、株洲的方言说法，比较三地表达，了解方言词的词义、用法与出处。">
+  <title>湘言通 · 湖南方言互译</title>
+  <script src="./assets/theme.js?v=1212"></script>
   <link rel="stylesheet" href="./assets/design-system.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=1212">
+  <link rel="preload" as="image" href="./assets/xiang-river.webp">
 </head>
 <body>
-  <a class="skip-link" href="#converterSection">跳到即时转换</a>
-  <nav class="site-nav" aria-label="主导航">
-    <div class="nav-inner">
-      <a class="wordmark" href="./">湘言通<span>湖南方言开放平台</span></a>
-      <div class="nav-links">
-        <a href="#converterSection">即时转换</a>
-        <a href="#lexiconSection">开放词库</a>
-        <a href="./hunan-dialect-app-prototype/index.html">App 体验</a>
-      </div>
-      <button class="theme-toggle" type="button">深色外观</button>
-    </div>
-  </nav>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-topline"><span class="brand-chip">湖南方言 · 长株潭试点</span><span id="pageModeLabel" class="brand-chip ghost">公众模式</span></div>
-          <h1 id="heroTitle">湘言通</h1>
-          <p id="heroDesc" class="hero-desc">让家乡话，更好懂。</p>
-          <p id="heroSubDesc" class="hero-subdesc">湖南方言开放数据库与普通话互转平台</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#converterSection">体验即时转换 <span aria-hidden="true">→</span></a>
-            <a id="secondaryAction" class="btn btn-ghost" href="#lexiconSection">上传方言词条</a>
-          </div>
-        </div>
-        <figure class="hero-visual">
-          <img src="./assets/xiang-river.png" alt="湘江沿岸的青山、村落与日常交谈主题插画" width="1536" height="1024" fetchpriority="high">
-          <figcaption><span>一方水土，一方乡音。</span><span>从日常表达，走近湖南。</span></figcaption>
-        </figure>
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-metrics">
-          <div class="metric"><strong data-stat="lexicon">0</strong><span>开放词条</span></div>
-          <div class="metric"><strong id="heroMiddleMetricValue">3</strong><span id="heroMiddleMetricLabel">方言试点</span></div>
-          <div class="metric"><strong data-stat="evaluations">0</strong><span>评测记录</span></div>
-        </div>
-        <span class="hero-footnote">长沙 · 湘潭 · 株洲</span>
+  <header class="topbar">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="湘言通首页">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38">
+          <path fill="currentColor" d="M4 5Q4 2 9 2H31Q37 2 37 8V27Q37 33 31 33H17L7 39V33Q3 32 3 27V9Z"/>
+          <path fill="none" stroke="var(--on-accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19 16 11 22 18 26 14 31 19M9 23Q14 20 20 23T31 23M12 27Q15 25 20 27T28 27"/>
+          <circle cx="26" cy="9" r="2.7" fill="#f5ae76"/>
+        </svg>
+        湘言通
+      </a>
+      <nav aria-label="主导航">
+        <a href="#converterSection" aria-current="page"><svg aria-hidden="true" class="icon icon-language"><use href="./assets/icons.svg?v=1212#language"/></svg><span>方言互译</span></a>
+        <a href="#lexiconSection"><svg aria-hidden="true" class="icon icon-book-2"><use href="./assets/icons.svg?v=1212#book-2"/></svg><span>方言词典</span></a>
+        <a href="#contributeSection"><svg aria-hidden="true" class="icon icon-pen"><use href="./assets/icons.svg?v=1212#pen"/></svg><span>词库共建</span></a>
+        <button data-dialog="about"><svg aria-hidden="true" class="icon icon-about"><use href="./assets/icons.svg?v=1212#about"/></svg><span>关于项目</span></button>
+      </nav>
+      <div class="header-actions">
+        <a class="app-link" href="./hunan-dialect-app-prototype/index.html"><svg aria-hidden="true" class="icon icon-phone"><use href="./assets/icons.svg?v=1212#phone"/></svg>App 体验</a>
+        <button class="theme-toggle" type="button" aria-label="切换外观"><svg aria-hidden="true" class="icon icon-moon"><use href="./assets/icons.svg?v=1212#moon"/></svg><svg aria-hidden="true" class="icon icon-sun"><use href="./assets/icons.svg?v=1212#sun"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main class="page">
-    <section id="converterSection" class="surface converter-surface">
-      <div class="section-head">
-        <div>
-          <h2 id="workspaceTitle">即时转换</h2>
-          <p id="workspaceDesc" class="section-copy" hidden></p>
-        </div>
-        <p id="workspaceNote" class="section-note">当前优先支持三种方言试点，并按四类使用场景组织规则。</p>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <h1>湖南方言互译<span class="seal" aria-hidden="true">乡音</span></h1>
+        <p>普通话与长沙、湘潭、株洲方言双向转换</p>
       </div>
-
-      <div id="connectionStatus" class="connection-status" role="status">正在连接开放词库…</div>
-      <div class="toolbar">
-        <div class="mode" id="modeLabel">普通话 → 湖南方言</div>
-        <div class="toolbar-actions">
-          <button id="swapBtn" class="btn btn-secondary" type="button">切换方向</button>
-          <button id="convertBtn" class="btn btn-primary" type="button">立即转换</button>
+    </div>
+    <div class="wrap">
+      <section id="converterSection" class="translator" aria-label="方言互译">
+        <div class="controls">
+          <div class="region-tabs" role="group" aria-label="方言地区">
+            <button data-region="changsha" aria-pressed="true"><svg aria-hidden="true" class="icon icon-pin"><use href="./assets/icons.svg?v=1212#pin"/></svg>长沙</button>
+            <button data-region="xiangtan" aria-pressed="false"><svg aria-hidden="true" class="icon icon-pin"><use href="./assets/icons.svg?v=1212#pin"/></svg>湘潭</button>
+            <button data-region="zhuzhou" aria-pressed="false"><svg aria-hidden="true" class="icon icon-pin"><use href="./assets/icons.svg?v=1212#pin"/></svg>株洲</button>
+          </div>
+          <div class="scene-tabs" role="group" aria-label="使用场景">
+            <button data-scene="daily" aria-pressed="true"><svg aria-hidden="true" class="icon icon-chat"><use href="./assets/icons.svg?v=1212#chat"/></svg>日常<span>交流</span></button>
+            <button data-scene="campus" aria-pressed="false"><svg aria-hidden="true" class="icon icon-school"><use href="./assets/icons.svg?v=1212#school"/></svg>校园<span>沟通</span></button>
+            <button data-scene="travel" aria-pressed="false"><svg aria-hidden="true" class="icon icon-compass"><use href="./assets/icons.svg?v=1212#compass"/></svg><span>文旅</span>问路</button>
+            <button data-scene="video" aria-pressed="false"><svg aria-hidden="true" class="icon icon-camera"><use href="./assets/icons.svg?v=1212#camera"/></svg>短视频<span>文案</span></button>
+          </div>
         </div>
-      </div>
-
-      <div class="context-grid">
-        <div class="field">
-          <label for="dialectSelect">方言子区域</label>
-          <select id="dialectSelect">
-            <option value="changsha">长沙口语（默认）</option>
-            <option value="xiangtan">湘潭口语</option>
-            <option value="zhuzhou">株洲口语</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="sceneSelect">使用场景</label>
-          <select id="sceneSelect">
-            <option value="daily">日常交流</option>
-            <option value="campus">校园沟通</option>
-            <option value="travel">文旅问路</option>
-            <option value="video">短视频文案</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="sceneTip" class="scene-tip">
-        当前场景：日常交流。系统会优先使用该场景下的高频词句规则。
-      </div>
-
-      <div class="panel-grid">
-        <div class="panel input-panel">
-          <div class="panel-heading">
-            <label id="inputLabel" for="inputText">输入（普通话）</label>
-            <div class="panel-actions">
-              <button id="voiceInputBtn" class="text-button" type="button" aria-controls="inputText" aria-describedby="voiceInputStatus" hidden>语音输入</button>
-              <button id="clearInputBtn" class="text-button" type="button">清空</button>
+        <div class="editors">
+          <div class="source pane">
+            <div class="pane-top">
+              <label id="inputLabel" for="inputText">普通话</label>
+              <button id="clearInputBtn" aria-label="清空输入" title="清空输入" hidden><svg aria-hidden="true" class="icon icon-clear"><use href="./assets/icons.svg?v=1212#clear"/></svg></button>
+            </div>
+            <textarea id="inputText" rows="3" placeholder="输入想转换的普通话…" spellcheck="false"></textarea>
+            <div id="voiceInputStatus" role="status"></div>
+            <div class="pane-actions">
+              <button id="voiceInputBtn" type="button" aria-describedby="voiceInputStatus"><svg aria-hidden="true" class="icon icon-mic"><use href="./assets/icons.svg?v=1212#mic"/></svg><span>语音输入</span></button>
+              <button id="convertBtn" class="primary">立即转换 <svg aria-hidden="true" class="icon icon-arrow"><use href="./assets/icons.svg?v=1212#arrow"/></svg></button>
             </div>
           </div>
-          <textarea id="inputText" placeholder="例如：你今天去哪里？吃饭了吗？"></textarea>
-          <p id="voiceInputStatus" class="voice-input-status" role="status"></p>
-        </div>
-        <div class="panel output-panel">
-          <div class="panel-heading"><label id="outputLabel" for="outputText">输出（湖南方言）</label><button id="copyResultBtn" class="text-button" type="button">复制结果</button></div>
-          <textarea id="outputText" readonly placeholder="转换结果显示在这里"></textarea>
-        </div>
-      </div>
-
-      <p class="conversion-note">基于词库与场景规则生成，方言表达因地域和语境而异，结果供参考。</p>
-      <details class="conversion-details"><summary>候选表达与转换依据</summary>
-      <div class="insight-grid">
-        <div class="insight-box">
-          <h3>候选表达</h3>
-          <div id="candidateList" class="candidate-list">
-            <div class="candidate-empty">输入内容后将显示多候选转换结果。</div>
+          <button id="swapBtn" aria-label="切换转换方向" title="切换转换方向"><svg aria-hidden="true" class="icon icon-swap"><use href="./assets/icons.svg?v=1212#swap"/></svg></button>
+          <div class="target pane">
+            <div class="pane-top"><label id="outputLabel" for="outputText">长沙话</label></div>
+            <textarea id="outputText" rows="3" readonly placeholder="转换结果会显示在这里"></textarea>
+            <div id="candidateList" hidden></div>
+            <span id="sceneTip" role="status"></span>
+            <div class="pane-actions">
+              <button id="evidence" aria-expanded="false" aria-controls="explainBox" hidden>转换依据 <svg aria-hidden="true" class="icon icon-down"><use href="./assets/icons.svg?v=1212#down"/></svg></button>
+              <button id="feedback" data-dialog="evaluationSection" disabled><svg aria-hidden="true" class="icon icon-chat"><use href="./assets/icons.svg?v=1212#chat"/></svg>反馈</button>
+              <button id="copyResultBtn" disabled><svg aria-hidden="true" class="icon icon-copy"><use href="./assets/icons.svg?v=1212#copy"/></svg>复制</button>
+            </div>
           </div>
         </div>
-        <div class="insight-box">
-          <h3>转换依据</h3>
-          <div id="explainBox" class="explain-box">输入后显示转换依据。</div>
+        <div id="explainBox" hidden></div>
+        <div class="try-row">
+          <span class="try-label">试一试</span>
+          <div id="samples"></div>
+          <button id="compare" aria-expanded="false" aria-controls="comparisons"><svg aria-hidden="true" class="icon icon-compare"><use href="./assets/icons.svg?v=1212#compare"/></svg>三地对比 <svg aria-hidden="true" class="icon icon-down"><use href="./assets/icons.svg?v=1212#down"/></svg></button>
         </div>
-      </div>
+        <div id="comparisons" hidden></div>
+      </section>
 
-      </details>
-      <div class="samples">
-        <span>示例：</span>
-        <button class="chip" type="button" data-text="你在干嘛？今天忙不忙？">你在干嘛？今天忙不忙？</button>
-        <button class="chip" type="button" data-text="快一点，我等你很久了。">快一点，我等你很久了。</button>
-        <button class="chip" type="button" data-text="这件事真的假的？别骗我。">这件事真的假的？别骗我。</button>
-      </div>
-    </section>
-
-    <section id="evaluationSection" class="surface evaluation-surface">
-      <div class="section-head">
-        <div>
-          <h2 id="qualityTitle">转换效果评测记录</h2>
-          <p id="qualityDesc" class="section-copy" hidden></p>
+      <section id="lexiconSection" aria-labelledby="dict-title">
+        <div class="section-title">
+          <h2 id="dict-title">方言词典</h2>
+          <span id="countInfo"></span>
+          <label class="search"><svg aria-hidden="true" class="icon icon-search"><use href="./assets/icons.svg?v=1212#search"/></svg><input id="searchInput" type="search" placeholder="搜普通话或方言" aria-label="搜索普通话或方言"></label>
+          <button id="favorites" aria-pressed="false"><svg aria-hidden="true" class="icon icon-bookmark"><use href="./assets/icons.svg?v=1212#bookmark"/></svg>收藏</button>
         </div>
-        <p id="evaluationStats" class="section-note">暂无评测记录</p>
-      </div>
-
-      <form id="evaluationForm" class="evaluation-form">
-        <div class="field">
-          <label for="scoreAccuracy">准确性（1-5）</label>
-          <input id="scoreAccuracy" type="number" min="1" max="5" value="4" required>
-        </div>
-        <div class="field">
-          <label for="scoreNaturalness">自然度（1-5）</label>
-          <input id="scoreNaturalness" type="number" min="1" max="5" value="4" required>
-        </div>
-        <div class="field">
-          <label for="scoreUnderstandability">可理解性（1-5）</label>
-          <input id="scoreUnderstandability" type="number" min="1" max="5" value="4" required>
-        </div>
-        <div class="field field-wide">
-          <label for="evaluationComment">评测备注（可选）</label>
-          <textarea id="evaluationComment" class="evaluation-comment" placeholder="例如：场景词命中较好，但个别句式还不自然。"></textarea>
-        </div>
-        <div class="evaluation-actions">
-          <button class="btn btn-primary" type="submit">保存本次评测</button>
-          <button id="exportEvaluationBtn" class="btn btn-ghost" type="button">导出评测 JSON</button>
-          <button id="clearEvaluationBtn" class="btn btn-danger" type="button">清空评测</button>
-        </div>
-      </form>
-
-      <div id="evaluationList" class="evaluation-list">
-        <div class="entry-empty">暂无历史评测。</div>
-      </div>
-    </section>
-
-    <section id="lexiconSection" class="surface lexicon-surface">
-      <div class="section-head">
-        <div>
-          <h2 id="contributeTitle">开放数据库词库面板</h2>
-          <p id="contributeDesc" class="section-copy" hidden></p>
-        </div>
-        <p id="countInfo" class="section-note">词条数量：0</p>
-      </div>
-
-      <ol class="flow-list" aria-label="词库共建流程">
-        <li><strong>公开上传</strong><span>记录真实表达</span></li><li><strong>专业审核</strong><span>校准词义用法</span></li><li><strong>双向转换</strong><span>连接方言与普通话</span></li><li><strong>持续评测</strong><span>补充使用反馈</span></li>
-      </ol>
-      <p id="contributeNote" class="section-note secondary" hidden></p>
-
-      <div class="subsection-head">
-        <h3 id="submissionHeading">词条上传入口</h3>
-        <p id="submissionMeta" class="section-copy">每次提交都会进入审核流程。</p>
-      </div>
-
-      <form id="addForm" class="add-form">
-        <div class="field">
-          <label for="mandarinInput">普通话词</label>
-          <input id="mandarinInput" type="text" placeholder="例如：漂亮" required>
-        </div>
-        <div class="field">
-          <label for="hunanInput">方言词</label>
-          <input id="hunanInput" type="text" placeholder="例如：标致" required>
-        </div>
-        <button class="btn btn-primary add-btn" type="submit">提交审核</button>
-      </form>
-
-      <div class="dataset-note">
-        <strong id="pendingMetric">专业审核中</strong>
-        <span id="datasetFlowText" class="dataset-flow" hidden></span>
-      </div>
-
-      <div class="review-zone" data-admin-only hidden>
-        <div class="review-head">
-          <div>
-            <h3>待审核变更</h3>
-            <p id="reviewMeta" class="section-copy">管理员审核通过后，词条会写入公开数据库并用于后续转换与共享。</p>
+        <div id="featured"></div>
+        <div class="browse-head">
+          <div id="category" role="group" aria-label="词条类型">
+            <button data-type="" aria-pressed="true">全部</button>
+            <button data-type="词汇" aria-pressed="false">词汇</button>
+            <button data-type="词组" aria-pressed="false">词组</button>
+            <button data-type="例句" aria-pressed="false">例句</button>
           </div>
-          <p id="pendingCountInfo" class="section-note">待审核：0</p>
+          <span id="matchCount" role="status"></span>
         </div>
-        <div class="review-actions">
-          <button id="approveAllBtn" class="btn btn-ghost" type="button">全部通过</button>
-          <button id="rejectAllBtn" class="btn btn-danger" type="button">全部驳回</button>
+        <div id="entryList"></div>
+        <button class="more" id="moreEntries" hidden>查看更多 <svg aria-hidden="true" class="icon icon-down"><use href="./assets/icons.svg?v=1212#down"/></svg></button>
+      </section>
+
+      <section id="contributeSection" aria-labelledby="contributeTitle">
+        <div>
+          <h2 id="contributeTitle">词库共建</h2>
+          <p>你的家乡怎么说？分享一个词或一句话，审核通过后就能在词典中查到。</p>
         </div>
-        <div id="pendingList" class="pending-list"></div>
-      </div>
+        <form id="addForm">
+          <label>普通话<input id="mandarinInput" placeholder="例如，台阶" required></label>
+          <label>方言说法<input id="hunanInput" placeholder="例如，阶基" required></label>
+          <button class="primary" type="submit"><svg aria-hidden="true" class="icon icon-plus"><use href="./assets/icons.svg?v=1212#plus"/></svg>提交词条</button>
+        </form>
+      </section>
 
-      <div class="subsection-head tool-header">
-        <h3 id="explorerHeading">已发布词库浏览与维护</h3>
-        <p id="maintenanceMeta" class="section-copy" hidden></p>
-      </div>
-
-      <div class="lexicon-toolbar">
-        <input aria-label="搜索开放词库" id="searchInput" type="text" placeholder="搜索词条（普通话或方言）">
-        <div class="lexicon-actions">
-          <button id="exportBtn" class="btn btn-ghost" type="button">导出词库 JSON</button>
-          <button id="importBtn" class="btn btn-ghost" type="button">导入词库 JSON</button>
-          <button id="resetBtn" class="btn btn-danger" type="button">恢复默认词库</button>
+      <section data-admin-only hidden id="admin">
+        <h2>词库审核</h2>
+        <div class="tools"><strong id="pendingCountInfo"></strong><button id="approveAllBtn">全部通过</button><button id="rejectAllBtn">全部驳回</button></div>
+        <div id="pendingList"></div>
+        <div class="tools">
+          <button id="exportBtn">导出词库 JSON</button><button id="importBtn">导入词库 JSON</button>
+          <input id="importFile" type="file" accept="application/json" hidden><button id="resetBtn">恢复默认词库</button>
         </div>
-        <input id="importFile" type="file" accept="application/json" hidden>
-      </div>
-
-      <p id="lexiconSourceCredit" class="section-note">
+        <h2>转换反馈</h2>
+        <div class="tools"><span id="evaluationStats"></span><button id="exportEvaluationBtn">导出评测 JSON</button><button id="clearEvaluationBtn">清空评测</button></div>
+        <div id="evaluationList"></div>
+      </section>
+      <p id="lexiconSourceCredit">
         部分长沙话条目取自<a href="https://doi.org/10.5281/zenodo.5119295">北京大学《汉语方言词汇》（1964，Johann-Mattis List 整理的 Lexibank v5.0.1）</a>和<a href="https://lexibank.clld.org/contributions/houchinese">侯精一《现代汉语方言音库》（2004）</a>，经筛选并统一部分字形。开放数据采用<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans"> CC BY 4.0 </a>许可。
       </p>
-
-      <div id="entryList" class="entry-list"></div>
-    </section>
-
+    </div>
   </main>
+  <footer class="wrap">
+    <strong>湘言通</strong><span id="connectionStatus" role="status">正在同步词库</span>
+    <a id="adminToggleLink" href="?admin=1#admin">后台审核</a>
+  </footer>
 
-  <footer class="site-footer"><div><strong>湘言通</strong><span>记录乡音，也让交流更容易。</span></div><a id="adminToggleLink" href="?admin=1">进入后台审核</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+  <dialog id="wordDialog" aria-labelledby="wordTitle">
+    <button class="close" aria-label="关闭"><svg aria-hidden="true" class="icon icon-clear"><use href="./assets/icons.svg?v=1212#clear"/></svg></button>
+    <div id="wordInfo"></div>
+    <div class="word-actions">
+      <button class="primary" id="useWord">试试互译 <svg aria-hidden="true" class="icon icon-arrow"><use href="./assets/icons.svg?v=1212#arrow"/></svg></button>
+      <button id="saveWord"><svg aria-hidden="true" class="icon icon-bookmark"><use href="./assets/icons.svg?v=1212#bookmark"/></svg><span>收藏</span></button>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <button class="close" aria-label="关闭"><svg aria-hidden="true" class="icon icon-clear"><use href="./assets/icons.svg?v=1212#clear"/></svg></button>
+    <h2 id="aboutTitle">关于湘言通</h2>
+    <p>同一句普通话，在长沙、湘潭、株洲会怎么说？湘言通把方言词典、研究文献、公开资料和团队整理的词表放在一起，支持双向查询和场景转换。</p>
+    <p>三地收录的词条数量不同。只有长沙记录的词会单独标明。通用词表和场景句式可作参考，实际说法还要结合当地语境。</p>
+    <p>点击词条可查看出处和用法。收藏保存在当前浏览器中。</p>
+    <a href="#contributeSection" class="close-link">我也来补充方言词条</a>
+  </dialog>
+  <dialog id="evaluationSection" aria-labelledby="evaluationTitle">
+    <button class="close" aria-label="关闭"><svg aria-hidden="true" class="icon icon-clear"><use href="./assets/icons.svg?v=1212#clear"/></svg></button>
+    <h2 id="evaluationTitle">这句说法合适吗？</h2>
+    <p id="reviewPair"></p>
+    <form id="evaluationForm">
+      <p>请按 1 至 5 分评价，5 分为最好。</p>
+      <div class="scores">
+        <label>准确性<input id="scoreAccuracy" type="number" min="1" max="5" placeholder="1–5" required></label>
+        <label>自然度<input id="scoreNaturalness" type="number" min="1" max="5" placeholder="1–5" required></label>
+        <label>易懂程度<input id="scoreUnderstandability" type="number" min="1" max="5" placeholder="1–5" required></label>
+      </div>
+      <label>补充建议（选填）<textarea id="evaluationComment" placeholder="当地人会怎么说？"></textarea></label>
+      <button class="primary" type="submit">提交反馈</button>
+    </form>
+  </dialog>
   <script src="./config.js"></script>
-  <script src="./app.js?v=voice-input"></script>
+  <script src="./hunan-dialect-app-prototype/data/default-lexicon.js?v=1212"></script>
+  <script src="./assets/sources.js?v=1212"></script>
+  <script src="./assets/converter.js?v=1212"></script>
+  <script src="./app.js?v=1212"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
 </body>
 </html>

@@ -26,10 +26,10 @@
 .status-pill { font-size: 10px; color: var(--accent); background: var(--tint); border: 1px solid var(--line); padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
 .screen-body { flex: 1; min-height: 0; position: relative; }
 .screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; display: none; padding: 0 16px 20px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.screen.is-active { display: flex; flex-direction: column; gap: 14px; }
+.screen.is-active { display: flex; flex-direction: column; gap: 11px; }
 .screen > * { flex-shrink: 0; }
 .app-landscape { position: relative; }
-.app-landscape img { display: block; width: 100%; height: 102px; object-fit: cover; object-position: center 62%; border-radius: 12px; }
+.app-landscape img { display: block; width: 100%; height: 76px; object-fit: cover; object-position: center 53%; border-radius: 12px; }
 .app-landscape p { margin: 8px 0 0; color: var(--muted); font: 12px var(--serif); letter-spacing: 2px; }
 .surface { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .surface-hero { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; }
@@ -39,14 +39,14 @@
 button { transition: background .16s, color .16s; }
 .ghost-btn, .primary-btn { padding: 10px 13px; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); background: var(--card); font-size: 12px; white-space: nowrap; }
 .ghost-btn:hover { background: var(--tint); }
-.primary-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 14px; padding: 12px 20px; }
+.primary-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 14px; padding: 9px 20px; }
 .primary-btn:hover { background: var(--accent-hover); }
 .control-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .control { display: grid; gap: 6px; font-size: 11px; color: var(--muted); min-width: 0; }
 select, textarea, input[type="text"] { width: 100%; min-width: 0; background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; outline: none; font-size: 13px; }
-select, input[type="text"] { height: 44px; padding: 0 10px; }
+select, input[type="text"] { height: 40px; padding: 0 10px; }
 select:focus, textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-textarea { min-height: 100px; padding: 12px 0; line-height: 1.8; font-size: 15px; resize: vertical; }
+textarea { min-height: 64px; padding: 4px 0; line-height: 1.8; font-size: 15px; resize: vertical; }
 .editor-surface { padding: 12px 14px; }
 .editor-head { display: flex; justify-content: space-between; align-items: center; }
 .editor-head label { font-size: 12px; color: var(--muted); }
@@ -65,7 +65,7 @@ textarea { min-height: 100px; padding: 12px 0; line-height: 1.8; font-size: 15px
 .block-label { font-size: 12px; color: var(--ink); }
 .result-actions { display: flex; gap: 6px; }
 .ghost-btn.small { font-size: 10px; padding: 7px 8px; }
-.result-output { font-size: 17px; line-height: 1.85; margin: 16px 0; min-height: 48px; overflow-wrap: anywhere; }
+.result-output { font-size: 17px; line-height: 1.85; margin: 9px 0 0; min-height: 34px; overflow-wrap: anywhere; }
 .candidate-details { border-top: 1px solid var(--line); padding-top: 8px; }
 .candidate-details summary { color: var(--accent); font-size: 11px; cursor: pointer; }
 .candidate-list { display: grid; gap: 8px; margin-top: 10px; }
@@ -125,7 +125,26 @@ textarea { min-height: 100px; padding: 12px 0; line-height: 1.8; font-size: 15px
   .screen-header { padding: 10px 20px 14px; }
   .screen { padding: 0 20px 20px; }
   .bottom-nav { padding: 8px 16px max(8px,env(safe-area-inset-bottom)); }
-  .app-landscape img { height: 94px; }
+  .app-landscape img { height: 75px; }
 }
 @media (max-width: 360px) { .screen { padding-left: 14px; padding-right: 14px; } .result-head { flex-wrap: wrap; } .surface h3 { font-size: 17px; } .region-card { grid-template-columns: 1fr; gap: 4px; } }
 @media (max-width: 700px) { select, textarea, input[type="text"] { font-size: 16px; } }
+
+.mobile-back { font-size: 12px; text-decoration: none; }
+.status-pill, .phrase-btn, .text-button { font-size: 12px; }
+#sceneTip:empty, #proof:empty { display: none; }
+#proof, #sceneTip { font-size: 12px; overflow-wrap: anywhere; }
+#candidateList { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.candidate-btn { font-size: 14px; max-width: 100%; overflow-wrap: anywhere; padding-inline: 12px; }
+.candidate-btn[aria-pressed=true] { color: var(--on-accent); background: var(--accent); }
+.lexicon-item, .queue-surface { overflow-wrap: anywhere; font-size: 13px; }
+.lexicon-item summary, .queue-surface summary { cursor: pointer; color: var(--accent); }
+.lexicon-item summary { display: flex; align-items: center; gap: 14px; }
+.lexicon-item summary::after { content: "⌄"; align-self: start; transform-origin: center; }
+.lexicon-item[open] summary::after { transform: rotate(180deg); }
+.pair { flex: 1; min-width: 0; }
+.pair strong { color: var(--ink); }
+.lexicon-item p { font-size: 13px; margin: 5px 0; }
+#moreWords { display: block; margin: 20px auto 0; }
+@media (min-width: 701px) { .mobile-back { display: none; } }
+@media (max-height: 760px) { .app-landscape { display: none; } }

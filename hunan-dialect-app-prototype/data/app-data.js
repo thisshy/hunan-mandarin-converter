@@ -9,7 +9,7 @@
     },
 
     designGoal:
-      "面向高频口语场景，形成集双向转换、场景表达、词库维护与质量反馈于一体的湖南方言互转应用。",
+      "一句话在三座城市各有怎样的说法？从词典和例句出发，看看不同语境下怎样表达更合适。",
 
     workflow: [
       "选择方言区域与使用场景，建立当前语境。",
@@ -21,7 +21,7 @@
     navTabs: [
       {
         key: "translate",
-        title: "转译",
+        title: "互译",
         subtitle: "普通话 / 方言互转",
         summary: "承担普通话与方言双向转换，以及候选结果输出。",
         badge: "核心"
@@ -53,7 +53,7 @@
       {
         key: "daily",
         name: "日常交流",
-        title: "高频口语包",
+        title: "日常交流",
         description: "覆盖聊天、提醒、回应等高频日常表达。",
         tone: "自然、直接、口语化",
         useCases: ["聊天", "接话", "日常提醒"],
@@ -93,7 +93,7 @@
         key: "changsha",
         name: "长沙",
         area: "长沙口语",
-        intro: "覆盖面广，适合作为默认展示区域。",
+        intro: "可查询词典词汇和文献中的例句。",
         strengths: ["覆盖面广", "识别度高", "表达自然"],
         sampleStyle: "偏日常口语和表达节奏"
       },
@@ -101,7 +101,7 @@
         key: "xiangtan",
         name: "湘潭",
         area: "湘潭口语",
-        intro: "词形差异清晰，适合呈现区域表达变化。",
+        intro: "试试“朋友”“快点”等说法。",
         strengths: ["区域差异明显", "适合对比", "词汇映射清晰"],
         sampleStyle: "适合突出词汇映射"
       },
@@ -109,7 +109,7 @@
         key: "zhuzhou",
         name: "株洲",
         area: "株洲口语",
-        intro: "生活场景丰富，适合展示实用表达能力。",
+        intro: "试试“吃饭”“小孩子”等说法。",
         strengths: ["生活场景强", "短句适配高", "表达实用"],
         sampleStyle: "更适合高频生活词"
       }
@@ -180,7 +180,6 @@
       prototype: "专家展示版",
       taskPath: "4 类场景",
       approvalLatency: "38 条待审核",
-      totalLexicon: 1286,
       pendingReview: 38,
       dailyConversions: 214,
       evaluationAvgAccuracy: 4.63,

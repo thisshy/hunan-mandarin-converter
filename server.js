@@ -36,7 +36,8 @@ const STATIC_FILE_MAP = {
   "/app.js": path.join(ROOT_DIR, "app.js"),
   "/config.js": path.join(ROOT_DIR, "config.js"),
   ...Object.fromEntries([
-    "assets/design-system.css", "assets/theme.js", "assets/xiang-river.png", "assets/icons.svg",
+    "assets/design-system.css", "assets/theme.js", "assets/xiang-river.png", "assets/xiang-river.webp", "assets/icons.svg",
+    "assets/converter.js", "assets/sources.js", "assets/dragonfly.webp", "assets/steps.webp", "assets/boat.webp",
     "hunan-dialect-app-prototype/index.html", "hunan-dialect-app-prototype/style.css",
     "hunan-dialect-app-prototype/app.js", "hunan-dialect-app-prototype/data/app-data.js",
     "hunan-dialect-app-prototype/data/default-lexicon.js"
@@ -49,6 +50,7 @@ const CONTENT_TYPE = {
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml"
 };
 
@@ -111,7 +113,10 @@ function applyCorsHeaders(req, res) {
     return { ok: true, origin: "" };
   }
 
-  const allowed = CORS_ALLOW_ALL || CORS_ORIGINS.includes(origin);
+  // Browsers include Origin on same-site form POSTs, even for local previews.
+  const scheme = req.socket.encrypted ? "https://" : "http://";
+  const sameOrigin = req.headers.host && origin === scheme + req.headers.host;
+  const allowed = sameOrigin || CORS_ALLOW_ALL || CORS_ORIGINS.includes(origin);
   if (!allowed) {
     return { ok: false, origin };
   }
@@ -865,7 +870,6 @@ async function start() {
   server.listen(PORT, HOST, () => {
     console.log(`Server running at http://${HOST}:${PORT}`);
     console.log(`Storage mode: ${STORAGE_MODE}`);
-    console.log(`Admin token: ${ADMIN_TOKEN}`);
     console.log(
       `CORS origins: ${
         CORS_ALLOW_ALL ? "*" : CORS_ORIGINS.length ? CORS_ORIGINS.join(", ") : "(same-origin only)"

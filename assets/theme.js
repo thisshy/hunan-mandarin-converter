@@ -7,7 +7,7 @@
     const dark = preference ? preference === "dark" : system.matches;
     root.dataset.theme = dark ? "dark" : "light";
     document.querySelectorAll(".theme-toggle").forEach(button => {
-      button.textContent = dark ? "浅色外观" : "深色外观";
+      if (!button.querySelector("svg")) button.textContent = dark ? "浅色外观" : "深色外观";
       button.setAttribute("aria-label", dark ? "切换为浅色外观" : "切换为深色外观");
     });
   }
